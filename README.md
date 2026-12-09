@@ -60,28 +60,18 @@ powershell -ExecutionPolicy Bypass -File .\uninstall-autostart.ps1
 
 注意：这只是让网站**在这台电脑上**常驻。它只监听 `127.0.0.1`，不能从外网或手机直接访问。
 
-### 公网访问（Cloudflare Quick Tunnel）
+### 可选：本机临时公网隧道
 
-这台机器已经安装了 `cloudflared`，并注册了 `VocalScore-Public` 计划任务。登录 Windows 后它会自动建立一条 HTTPS 公网隧道，把本机站点暴露到 `https://*.trycloudflare.com`。
-
-当前公网地址会写入：
-
-```text
-public-url.txt
-```
-
-安装 / 卸载公网隧道的计划任务：
+正式的公网站点使用下面的 GitHub Pages。若只是临时从手机预览本机版本，也可以安装 Cloudflare Quick Tunnel：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\install-public.ps1
 powershell -ExecutionPolicy Bypass -File .\uninstall-public.ps1
 ```
 
-注意事项：
+隧道启动后会把 `https://*.trycloudflare.com` 地址写入 `public-url.txt`。
 
-- Quick Tunnel 不需要账号，但**没有可用性保证**，地址在隧道或电脑重启后会变化；它不是固定域名。
-- 电脑关机、休眠或断网时，公网地址会失效。
-- 需要「固定域名 + 电脑关机也能访问」时，请把 `dist/` 部署到 Cloudflare Pages、Netlify、Vercel、GitHub Pages 等静态托管平台。这个项目是纯静态站点，部署时不需要后端；麦克风要求托管地址使用 HTTPS。
+注意：Quick Tunnel 不需要账号，但**没有可用性保证**，地址在隧道或电脑重启后会变化；电脑关机、休眠或断网时也会失效。因此它不适合作为长期公网方案。
 
 ## 部署到 GitHub Pages
 
