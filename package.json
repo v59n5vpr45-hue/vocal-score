@@ -1,0 +1,29 @@
+{
+  "name": "vocal-score",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "声谱 VocalScore — 在线录唱，自动识别音高与节奏，生成五线谱或简谱。",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build && node scripts/prepare-pages.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5180",
+    "serve": "node server.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vexflow": "4.2.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}
